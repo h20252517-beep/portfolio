@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", "Gaegu", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gaegu", "Quicksand", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom scrollbars and cute pastel styling */
+body {
+  font-family: var(--font-sans);
+  background-color: #fdfaf6; /* Warm cream/ivory background */
+  color: #4a3e3d; /* Soft dark caramel instead of cold black */
+  overflow-x: hidden;
+  cursor: none; /* Hide default cursor to let our cute trailing cursor shine */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* When portfolio-app is dark, update default body text & scrollbars if applicable */
+#portfolio-app.dark {
+  background-color: #1a1622; /* Adorable midnight berry background */
+  color: #f6eeeb;
+}
+
+/* Let's restore default cursor for widgets, links and buttons so user experience is perfect, but with pointer feedback */
+a, button, [role="button"], select, input, textarea {
+  cursor: none; /* We will use custom hand/hover cursor states */
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fdfaf6;
+  transition: background-color 0.3s ease;
+}
+#portfolio-app.dark ::-webkit-scrollbar-track {
+  background: #1a1622;
+}
+::-webkit-scrollbar-thumb {
+  background: #f1dfd3;
+  border: 2px solid #fdfaf6;
+  border-radius: 9999px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+#portfolio-app.dark ::-webkit-scrollbar-thumb {
+  background: #3e324d;
+  border-color: #1a1622;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e5cdbf;
+}
+#portfolio-app.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4f4061;
+}
+
+/* Adorable bouncing effect */
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.bounce-cute {
+  animation: bounce-gentle 3s ease-in-out infinite;
+}
+
+/* Cute hand-drawn border effect */
+.cute-border {
+  border: 3px solid #ffd4dc;
+  border-radius: 20px;
+}
+
+.cute-card {
+  background: white;
+  border: 2px solid #f3e6dd;
+  box-shadow: 0 8px 16px -2px rgba(139, 94, 60, 0.04), 0 0 0 1px rgba(139, 94, 60, 0.02);
+  transition: transform 0.2s ease, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.cute-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffb8c6;
+  box-shadow: 0 12px 24px -4px rgba(255, 138, 154, 0.12), 0 0 0 1px rgba(255, 138, 154, 0.05);
+}
+
+/* --- Dark Mode Cozy Theme Overrides --- */
+#portfolio-app.dark {
+  background-color: #131019 !important;
+  color: #ebe2df !important;
+}
+
+/* Header & Footer */
+#portfolio-app.dark header,
+#portfolio-app.dark footer {
+  background-color: #1d1827 !important;
+  border-color: #31283e !important;
+  color: #ebe2df !important;
+}
+
+/* White containers & cards to dark twilight violet */
+#portfolio-app.dark .bg-white,
+#portfolio-app.dark .cute-card,
+#portfolio-app.dark .min-h-\[460px\] {
+  background-color: #1e1929 !important;
+  border-color: #352a46 !important;
+  color: #ebe2df !important;
+}
+
+/* Cream elements to warmer dark plum */
+#portfolio-app.dark .bg-\[\#faf6f0\],
+#portfolio-app.dark .bg-\[\#faf6f0\]\/40,
+#portfolio-app.dark .bg-\[\#faf6f0\]\/55,
+#portfolio-app.dark .bg-\[\#faf6f0\]\/60,
+#portfolio-app.dark .bg-\[\#fdfaf6\],
+#portfolio-app.dark .bg-\[\#faf6f0\]\/50,
+#portfolio-app.dark .bg-slate-550\/10,
+#portfolio-app.dark .bg-pink-100\/50 {
+  background-color: #272033 !important;
+  border-color: #3c304f !important;
+}
+
+/* Borders & divides in dark mode */
+#portfolio-app.dark .border-\[\#f5ebe1\],
+#portfolio-app.dark .border-\[\#fcf4ec\],
+#portfolio-app.dark .border-\[\#f3e6dd\],
+#portfolio-app.dark .border-\[\#f0e4dc\],
+#portfolio-app.dark .border-y,
+#portfolio-app.dark .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: #3c304f !important;
+}
+
+/* Dropdowns & buttons */
+#portfolio-app.dark #slide-index-btn,
+#portfolio-app.dark #prev-slide-float,
+#portfolio-app.dark #next-slide-float,
+#portfolio-app.dark #mode-slide-btn,
+#portfolio-app.dark #mode-scroll-btn {
+  background-color: #272033 !important;
+  border-color: #3d3150 !important;
+  color: #ebdacf !important;
+}
+
+#portfolio-app.dark #slide-index-btn:hover,
+#portfolio-app.dark #prev-slide-float:hover,
+#portfolio-app.dark #next-slide-float:hover {
+  background-color: #3d3150 !important;
+  border-color: #ff9aa2 !important;
+  color: #ffffff !important;
+}
+
+/* Text coloring overrides for soft light contrasts */
+#portfolio-app.dark .text-\[\#4a3e3d\],
+#portfolio-app.dark .text-\[\#5c4a49\],
+#portfolio-app.dark .text-\[\#332222\],
+#portfolio-app.dark h1,
+#portfolio-app.dark h2,
+#portfolio-app.dark h3,
+#portfolio-app.dark h4 {
+  color: #ebdacf !important;
+}
+
+#portfolio-app.dark .text-\[\#8b7978\],
+#portfolio-app.dark .text-\[\#a19290\],
+#portfolio-app.dark .text-\[\#71605e\],
+#portfolio-app.dark .text-\[\#8a7270\] {
+  color: #b7a4be !important;
+}
+
+/* Inner slide lists */
+#portfolio-app.dark .bg-pink-50,
+#portfolio-app.dark .bg-pink-50\/40,
+#portfolio-app.dark .bg-pink-550\/10,
+#portfolio-app.dark .bg-pink-50\/50 {
+  background-color: #331e2d !important;
+  border-color: #4d2e46 !important;
+  color: #ffccdf !important;
+}
+
+#portfolio-app.dark .bg-amber-150,
+#portfolio-app.dark .bg-amber-100,
+#portfolio-app.dark .bg-amber-50,
+#portfolio-app.dark .bg-amber-50\/50,
+#portfolio-app.dark .bg-amber-50\/10 {
+  background-color: #332b1e !important;
+  border-color: #4d402d !important;
+  color: #ffe8cc !important;
+}
+
+#portfolio-app.dark .bg-emerald-50,
+#portfolio-app.dark .bg-emerald-550\/10 {
+  background-color: #1a3026 !important;
+  border-color: #264a39 !important;
+  color: #bdf2d5 !important;
+}
+
+#portfolio-app.dark .bg-indigo-50,
+#portfolio-app.dark .bg-indigo-500\/10 {
+  background-color: #1c1e3a !important;
+  border-color: #2c305b !important;
+  color: #ccd2ff !important;
+}
+
+/* Graphs and Specific subparts overrides */
+#portfolio-app.dark .bg-slate-50,
+#portfolio-app.dark .bg-slate-200 {
+  background-color: #3c304f !important;
+}
+
+#portfolio-app.dark .text-rose-600 {
+  color: #ffa19e !important;
+}
+
+#portfolio-app.dark .text-emerald-600 {
+  color: #98ffcd !important;
+}
+
+/* Polka dot color in dark mode */
+#portfolio-app.dark .bg-\[radial-gradient\(\#ffd4dc_2px\,transparent_2px\)\] {
+  background-image: radial-gradient(#ef7293 2px, transparent 2px) !important;
+  opacity: 0.1 !important;
+}
+
+/* Core Face bubble of CuteCursor in dark mode */
+#portfolio-app.dark .bg-amber-100 {
+  background-color: #33281e !important;
+  border-color: #ffd29a !important;
+}
+
+/* High-fidelity custom cursor helper * / */
+.cursor-trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
